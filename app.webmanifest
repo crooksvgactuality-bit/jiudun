@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "就蹲这间！",
+  "short_name": "就蹲这间",
+  "description": "五扇门，一间干净。选完就得蹲！",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#102e38",
+  "background_color": "#102e38",
+  "icons": [
+    {"src":"./icon-192.png","type":"image/png","sizes":"192x192"},
+    {"src":"./icon-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

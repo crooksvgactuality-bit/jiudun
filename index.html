@@ -3,6 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <script>
+  // Retry only the game's initial module or stylesheet, once per failed resource.
+  window.addEventListener('error', function(event) {
+    var el=event.target;
+    if (!el || !el.tagName || el.hasAttribute('data-retried')) return;
+    var js=el.tagName==='SCRIPT' && el.type==='module';
+    if (!js && !(el.tagName==='LINK' && el.rel==='stylesheet')) return;
+    var url=new URL(js ? el.src : el.href);
+    if (url.origin!==location.origin || !/\/assets\/index-[\w-]+\.(js|css)$/.test(url.pathname)) return;
+    url.searchParams.set('retry','1');
+    var retry=document.createElement(js?'script':'link');
+    retry.setAttribute('data-retried','');
+    if (js) { retry.type='module'; retry.src=url.href }
+    else { retry.rel='stylesheet'; retry.href=url.href }
+    document.head.appendChild(retry);
+  }, true);
+  </script>
   <meta name="theme-color" content="#112d34">
   <meta name="description" content="五扇门，只有一间干净。听听动静再选，你敢蹲哪间？">
   <meta name="format-detection" content="telephone=no,email=no">
@@ -24,8 +41,8 @@
   <link rel="apple-touch-icon" href="./icon-180.png">
   <title>就蹲这间！五扇门，只有一间干净</title>
   <style>html,body{color:#fcf5df;background:#102e36;margin:0}#loading{letter-spacing:3px;z-index:80;background:#102e36;place-items:center;font:800 18px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;display:grid;position:fixed;top:0;bottom:0;left:0;right:0}#loading div{text-align:center}#loading b{color:#ffcf32;margin-bottom:14px;font:700 38px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;animation:.6s infinite alternate load;display:block}@keyframes load{to{transform:translateY(-9px)rotate(-5deg)}}#retry-game{color:#102e38;background:#ffd333;border:0;border-radius:12px;margin-top:24px;padding:.6em 1.4em;font:800 17px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue}#loading{text-align:center;letter-spacing:1px}</style>
-  <script type="module" crossorigin src="./assets/index-B3neFaP6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D1TMEa4m.css">
+  <script type="module" crossorigin src="./assets/index-BlwRJ2bD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BaoxCbvj.css">
 </head>
 <body>
 <div id="loading"><div><b>WC ⟶</b>正在补充卷纸…</div></div>
